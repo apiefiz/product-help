@@ -1,6 +1,17 @@
 # Product Help Bot
 
-An intelligent bot using Retrieval-Augmented Generation (RAG) to provide accurate, real-time answers to product-related queries based on comprehensive product documentation (GitHub Wiki).
+## Project Description
+The **Product Help Bot** is an intelligent, automated customer support solution built using Retrieval-Augmented Generation (RAG). Its primary goal is to provide accurate, real-time answers to product-related queries, significantly enhancing customer support efficiency and user experience. 
+
+Instead of searching through endless documentation, users can simply ask questions in a natural, conversational manner. The bot intelligently retrieves the most relevant information from your comprehensive product documentation (hosted on GitHub Wiki) and uses an advanced Large Language Model (LLM) to synthesize a direct, helpful, and context-aware answer. 
+
+To ensure trustworthiness and prevent hallucinations, every answer provided by the bot is grounded entirely in the official documentation, and the bot explicitly cites the source documents it used to generate its response.
+
+## System Architecture
+The system is composed of three main layers:
+1. **Data Ingestion Pipeline**: Automatically fetches Markdown documents from a GitHub Wiki, splits them into semantic chunks, generates vector embeddings using OpenAI, and indexes them into a local ChromaDB vector database.
+2. **RAG Backend API**: A FastAPI service that receives user queries, performs semantic searches against ChromaDB to find the right context, and uses OpenAI's GPT models to generate the final response.
+3. **Frontend Chat Interface**: A responsive, standalone React application providing a seamless chat experience where users can view both the bot's answers and the referenced source documents.
 
 ## Tech Stack
 - **Backend**: Python, FastAPI, LangChain, ChromaDB
